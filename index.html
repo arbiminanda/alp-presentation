@@ -589,7 +589,7 @@ table.dk.smp tr.me td{background:#143A75;color:#fff;font-weight:700}
 <div class="prog" id="prog"></div>
 <header class="top">
   <div class="brand"><i class="dot"></i>ALP BRI · Kelompok 20</div>
-  <div class="acts"><a class="btn" href="#lampiran">Lampiran</a><button type="button" id="sndBtn" class="ic" aria-pressed="false" aria-label="Suara" title="Suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="fsBtn" class="ic" title="Layar penuh (F)" aria-label="Layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+  <div class="acts"><a class="btn" href="#lampiran">Lampiran</a><button type="button" id="sndBtn" class="ic" aria-pressed="true" aria-label="Suara" title="Suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="fsBtn" class="ic" title="Layar penuh (F)" aria-label="Layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
 </header>
 <nav class="chap" id="chap"></nav>
 
@@ -2709,7 +2709,7 @@ if(window.ResizeObserver){const ro=new ResizeObserver(later);list().forEach(s=>r
 <script>
 (()=>{
 const c=document.getElementById('cover'),b=document.getElementById('sndBtn');
-let ac,out,noise,on=false,vis=true,timer=null,step=0,next=0;
+let ac,out,noise,on=true,vis=true,timer=null,step=0,next=0;
 function tone(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)}
 function shake(t,v){const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();s.buffer=noise;f.type='highpass';f.frequency.value=6000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+.08)}
 // irama ceria: 4 birama, not MIDI (0 = jeda)
@@ -2724,9 +2724,13 @@ function play(){while(next<ac.currentTime+.2){const i=step%32,bar=i>>3,t=next;
 function sync(){const run=on&&vis&&!document.hidden;
  if(run&&!timer){ac.resume();step=0;next=ac.currentTime+.05;play();timer=setInterval(play,60)}
  else if(!run&&timer){clearInterval(timer);timer=null;ac.suspend()}}
-b.onclick=()=>{on=!on;b.setAttribute('aria-pressed',on);
- if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination);noise=ac.createBuffer(1,ac.sampleRate/10,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
- sync()};
+function init(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination);noise=ac.createBuffer(1,ac.sampleRate/10,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+b.onclick=()=>{init();
+ if(on&&ac.state!=='running'){ac.resume();sync();return}
+ on=!on;b.setAttribute('aria-pressed',on);sync()};
+// browser menahan suara sampai ada interaksi pertama
+['pointerdown','keydown','touchend'].forEach(t=>document.addEventListener(t,e=>{if(on&&ac.state!=='running'&&timer&&!b.contains(e.target))ac.resume()},true));
+init();sync();
 new IntersectionObserver(a=>{vis=a[a.length-1].intersectionRatio>.5;b.hidden=!vis;sync()},{threshold:[0,.5,.6]}).observe(c);
 document.addEventListener('visibilitychange',sync);
 })();
