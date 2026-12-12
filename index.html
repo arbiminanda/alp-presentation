@@ -166,13 +166,20 @@ table.pp td.c{text-align:center}
 .heat{display:grid;grid-template-columns:28px repeat(5,1fr);gap:4px;max-width:420px}
 .heat div{aspect-ratio:1.6;border-radius:6px;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#fff}
 .heat .ax{background:none;color:var(--pmuted);font-weight:600}
-.gantt{display:grid;grid-template-columns:240px repeat(11,1fr);font-size:12px;background:#fff;border:1px solid var(--pline);border-radius:12px;overflow:hidden}
-.gantt div{padding:7px 6px;border-top:1px solid var(--pline);border-left:1px solid var(--pline);min-height:32px}
-.gantt .h{background:#0E2A55;color:#fff;font-weight:700;text-align:center;border-top:0}
-.gantt .w{border-left:0;font-weight:600;color:#2C3A50}
-.gantt .f{background:#1F6FE0}
-.gantt .h.w{color:#fff;text-align:left}
-.gantt .m{font-size:10.5px;font-weight:700;color:#fff;text-align:center;background:#F6B23C}
+.gantt{display:grid;grid-template-columns:240px repeat(11,minmax(0,1fr));font-size:12px;background:#fff;border:1px solid var(--pline);border-radius:12px;overflow:hidden}
+.gantt>div{padding:7px 6px;border-top:1px solid var(--pline);border-left:1px solid var(--pline);min-height:32px}
+.gantt .h{background:#1B2A6B;color:#fff;font-weight:700;text-align:center;border-top:0;font-size:11px;display:grid;place-items:center}
+.gantt .w{border-left:0;font-weight:600;color:#2C3A50;display:flex;align-items:center}
+.gantt .h.w{color:#fff;text-align:left;font-size:13px}
+.gantt .ph{background:#B5D9A8;color:#1E3A28;font-weight:600;text-align:center;display:grid;place-items:center}
+.gantt .pl{background:#EEF2FA;color:#1B2A6B;font-weight:700;border-left:0;display:flex;align-items:center}
+.gantt .f{background:#1F7A5A}
+.gantt .e{background:#F7F9FC}
+.gantt .sp{display:flex;padding:0;background:#F7F9FC}
+.gantt .sp span{flex:1;display:grid;place-items:center;font-size:10.5px;font-weight:700;color:#fff;padding:7px 2px}
+.gantt .sp span+span{border-left:1px solid #fff}
+.gantt .bi{background:#7F8C8D}.gantt .mt{background:#0F5298}.gantt .cc{background:#E8923A}
+.gantt-wrap{overflow-x:auto}
 .bmc{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto auto auto;gap:10px}
 .bmc .pc2{min-height:150px}
 .img{background:#fff;border:1px solid var(--pline);border-radius:12px;padding:10px;text-align:center}
@@ -248,7 +255,7 @@ table.mini{width:100%;font-size:13.5px;border-collapse:collapse}table.mini td{pa
 @media (max-width:900px){
   .stats,.c3,.c4,.imp,.road,.pillar,.sig,.pilot,.cards.c2,.split,.pg.g2,.pg.g3,.pg.g4,.pg.g5,.pg.g6,.toc,.bmc{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg)}
-  .chap{display:none} .gantt{font-size:10px;grid-template-columns:120px repeat(11,1fr)}
+  .chap{display:none} .gantt{font-size:10px;min-width:720px;grid-template-columns:120px repeat(11,minmax(0,1fr))}.gantt .h{font-size:9px}
   .scores{grid-template-columns:repeat(2,1fr)}
 }
 
@@ -1012,10 +1019,10 @@ table.dk.ft tr.sec td{background:#0B1E3D;font-size:11px;letter-spacing:.08em;tex
 
   <!-- C5 -->
   <div class="ap" id="c5" data-t="C5 · Rencana kerja">
-   <div class="k">C5 · Rencana kerja M6–M16</div>
-   <h2>Quick win pertama terlihat paling lambat M12 (Milestone 2)</h2>
-   <div class="gantt" id="gantt"></div>
-   <p class="psrc">Mtr = mentoring praktisi · Cch = coaching akademisi · MS = milestone ALP.</p>
+   <div class="k">C5 · Rencana kerja 5 Okt–20 Des 2026</div>
+   <h2>Quick win diuji sejak 2 Nov dan berjalan hingga 6 Des; final report & presentasi rampung pekan 14–20 Des</h2>
+   <div class="gantt-wrap"><div class="gantt" id="gantt"></div></div>
+   <p class="psrc">BI = Business Immersion bersama seluruh mentor · Mtr = mentoring praktisi BRI · Cch = coaching akademisi SBM ITB (2 Nov, 16 Nov, 8 Des). Kolom mengikuti tanggal kalender (sumber: ALP Tracker Kelompok 20).</p>
   </div>
 
   <!-- C6 -->
@@ -2081,12 +2088,23 @@ const heat=document.getElementById('heat');const R={'4,3':'R1','3,3':'R2','3,5':
 for(let l=5;l>=1;l--){heat.insertAdjacentHTML('beforeend',`<div class="ax">${l}</div>`);for(let i=1;i<=5;i++){const s=l*i;const c=s>=15?'#E5484D':s>=8?'#E3B330':'#23A36C';heat.insertAdjacentHTML('beforeend',`<div style="background:${c}">${R[l+','+i]||''}</div>`)}}
 heat.insertAdjacentHTML('beforeend','<div class="ax"></div>'+[1,2,3,4,5].map(i=>`<div class="ax">${i}</div>`).join(''));
 // gantt
-const G=document.getElementById('gantt');const W2=['M6','M7','M8','M9','M10','M11','M12','M13','M14','M15','M16'];
-G.insertAdjacentHTML('beforeend','<div class="h w" style="text-align:left">Workstream</div>'+W2.map(w=>`<div class="h">${w}</div>`).join(''));
-[['Validasi masalah & data gathering',[0,1]],['Analisis akar masalah & baseline',[2]],['Desain solusi & prototipe',[3,4]],['Uji / pilot quick win',[5,6]],['Ukur dampak & business case',[7,8]],['Final report & presentasi',[9,10]],['Kajian teknis & conceptual architecture',[9,10]]]
-.forEach(([n,f])=>G.insertAdjacentHTML('beforeend',`<div class="w">${n}</div>`+W2.map((_,i)=>`<div class="${f.includes(i)?'f':''}"></div>`).join('')));
-const M={0:'Mtr1·Cch1·MS1',3:'Mtr2',4:'Cch2',6:'Mtr3·MS2',7:'Cch3',10:'MS3'};
-G.insertAdjacentHTML('beforeend','<div class="w">Mentoring · coaching · milestone</div>'+W2.map((_,i)=>M[i]?`<div class="m">${M[i]}</div>`:'<div></div>').join(''));
+const G=document.getElementById('gantt');
+const WK=['5–11 Okt','12–18 Okt','19–25 Okt','26 Okt–1 Nov','2–8 Nov','9–15 Nov','16–22 Nov','23–29 Nov','30 Nov–6 Des','7–13 Des','14–20 Des'];
+G.insertAdjacentHTML('beforeend','<div class="h w">Workstream / minggu</div>'+WK.map(w=>`<div class="h">${w}</div>`).join(''));
+// tahap ALP (kolom awal, jumlah kolom)
+G.insertAdjacentHTML('beforeend','<div class="pl">Tahap ALP</div>'+[['Discover & Understand',2],['Scoping & Ideation',2],['Define, Pilot & Rekomendasi',5],['Finalisasi',2]].map(([t,n])=>`<div class="ph" style="grid-column:span ${n}">${t}</div>`).join(''));
+// workstream: indeks kolom terisi
+[['Validasi masalah & data gathering',[0,1,2]],
+ ['Analisis akar masalah & baseline',[2,3,4]],
+ ['Desain solusi & prototipe',[4,5,6]],
+ ['Uji / pilot quick win',[4,5,6,7,8]],
+ ['Ukur dampak & business case',[8,9]],
+ ['Final report & presentasi',[7,8,9,10]],
+ ['Kajian teknis & conceptual architecture',[5,6,7]]]
+.forEach(([n,f])=>G.insertAdjacentHTML('beforeend',`<div class="w">${n}</div>`+WK.map((_,i)=>`<div class="${f.includes(i)?'f':'e'}"></div>`).join('')));
+// mentoring · coaching (kolom bisa dibagi dua: [kelas,label])
+const MC={0:[['bi','BI1']],1:[['bi','BI2'],['mt','Mtr1']],2:[['mt','Mtr2']],3:[['mt','Mtr3']],4:[['cc','Cch1']],6:[['cc','Cch2'],['mt','Mtr4']],9:[['cc','Cch3']]};
+G.insertAdjacentHTML('beforeend','<div class="pl">Mentoring · coaching</div>'+WK.map((_,i)=>MC[i]?`<div class="sp">${MC[i].map(([c,l])=>`<span class="${c}">${l}</span>`).join('')}</div>`:'<div class="e"></div>').join(''));
 // prototype (lazy)
 const fr=document.getElementById('protoFrame');let loaded=false;
 new IntersectionObserver(es=>{if(es[0].isIntersecting&&!loaded){loaded=true;fr.srcdoc=document.getElementById('protoSrc').textContent.replace(/<\\\/script/g,'</script')}},{rootMargin:'400px'}).observe(fr);
