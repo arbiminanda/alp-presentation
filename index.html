@@ -446,13 +446,13 @@ table.dk.smp{margin-top:20px}
 table.dk.smp th,table.dk.smp td{padding:9px 14px}
 table.dk.smp tr.me td{background:#143A75;color:#fff;font-weight:700}
 .pcs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.pc{background:var(--panel);border:1px solid var(--line);border-top:4px solid #35C483;border-radius:14px;padding:16px 20px}
-.pc.down{border-top-color:#FF8E91}
-.pc h3{font-size:17px;margin-bottom:8px}
-.pc ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
-.pc li b{display:block;font-size:14px}
-.pc li span{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
-@media (max-width:900px){.pcs,.pc ul{grid-template-columns:1fr}table.dk.smp{font-size:12px}table.dk.smp th,table.dk.smp td{padding:7px 6px}table.dk.smp td:first-child{white-space:normal}}
+.pcs .pc{background:var(--panel);border:1px solid var(--line);border-top:4px solid #35C483;border-radius:14px;padding:16px 20px}
+.pcs .pc.down{border-top-color:#FF8E91}
+.pcs .pc h3{font-size:17px;margin-bottom:8px}
+.pcs .pc ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.pcs .pc li b{display:block;font-size:14px}
+.pcs .pc li span{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
+@media (max-width:900px){.pcs,.pcs .pc ul{grid-template-columns:1fr}table.dk.smp{font-size:12px}table.dk.smp th,table.dk.smp td{padding:7px 6px}table.dk.smp td:first-child{white-space:normal}}
 .cmpa.smpw{margin-top:18px;align-items:stretch}
 .cmpa.smpw table.dk{margin-top:0}
 .cmpa.smpw svg{align-self:start}
@@ -520,13 +520,76 @@ table.dk.smp tr.me td{background:#143A75;color:#fff;font-weight:700}
 @media (prefers-reduced-motion:reduce){.an-scan,.an-draw,.an-bulb,.an-walk,.nv-p{animation:none}.an-walk{offset-distance:100%}}
 #pilot .phs img{height:260px;object-fit:contain;object-position:center;background:rgba(120,145,180,.16)}
 @media (max-width:700px){#pilot .phs img{height:auto;aspect-ratio:4/3}}
+.snd{position:absolute;right:20px;bottom:20px;z-index:5;font:inherit;font-size:13px;font-weight:700;color:#0E2440;background:#fff;border:1px solid #0E244033;border-radius:999px;padding:9px 16px;cursor:pointer}
+.pl-why{margin-top:16px;padding:12px 18px;background:var(--panel);border-left:4px solid var(--amber);border-radius:10px;font-size:15.5px;line-height:1.55}
+.zm{display:flex;align-items:center;gap:8px;margin:10px 0 6px;font-size:13px}
+.zm button{font:inherit;font-weight:800;min-width:36px;padding:5px 10px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.zm span{color:var(--muted)}
+#alur .flowimg.zin{display:block;overflow:auto;cursor:grab;overscroll-behavior:contain}
+#pilot .tl{margin-top:12px}
+#pilot .tl div{font-size:14px}#pilot .tl b{font-size:15px}
+#pilot .pilot{margin-top:14px}
+#pilot .pc{padding:14px 18px}
+#pilot .phs{margin-bottom:8px}
+#pilot .phs img{height:230px}
+#pilot .pc .tag{font-size:12.5px}
+#pilot .pc .meta{font-size:14.5px}
+#pilot .scores{margin:8px 0;gap:6px}
+#pilot .scores div{padding:6px}
+#pilot .scores span{font-size:12.5px}
+#pilot .quote{font-size:16.5px;margin-bottom:0}
+.kp{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;margin-top:14px;align-items:stretch}
+#pilot .kp table.dk{margin:0;font-size:15px}
+#pilot .kp th,#pilot .kp td{padding:8px 12px}
+#pilot .pill{font-size:12.5px}
+.kd{background:var(--panel);border:1px solid var(--line);border-top:4px solid #FF8E91;border-radius:14px;padding:12px 16px}
+.kd h3{font-size:16px;margin-bottom:4px}
+.kd p{font-size:14.5px;line-height:1.4;margin-top:8px}
+.kd b{display:block;font-size:12px;color:var(--amber)}
+#pilot .lead{font-size:16.5px!important;margin-top:10px}
+#pilot .src{margin-top:8px}
+@media (max-width:900px){.kp{grid-template-columns:1fr}}
+@media (max-width:700px){#pilot .phs img{height:auto}}
+.top button.ic{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.top button.ic[hidden]{display:none}
+.top .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sndBtn .w,#sndBtn[aria-pressed="true"] .x{display:none}
+#sndBtn[aria-pressed="true"] .w{display:inline}
+.rl{margin-top:14px;overflow-x:auto}
+.rl svg{display:block;width:100%;min-width:680px;height:auto}
+.rl-l{fill:none;stroke-width:3;stroke-dasharray:7 8;opacity:.75;animation:rlFlow 1s linear infinite}
+@keyframes rlFlow{to{stroke-dashoffset:-15}}
+.rl-n rect{animation:rlGlow 2.4s ease-in-out infinite;animation-delay:inherit}
+@keyframes rlGlow{50%{filter:drop-shadow(0 0 8px currentColor)}}
+@media (prefers-reduced-motion:reduce){.rl-l,.rl-n rect{animation:none}.rl circle[r="6"]{display:none}}
+.rl{margin-top:10px}
+#ekosistem .wrap{max-width:1240px}
+#ekosistem .eco3{margin-top:14px}
+#ekosistem .eco3 .card,#ekosistem .eco4 .card{padding:12px 16px}
+#ekosistem .eco3 .card li{font-size:15px;line-height:1.4}
+#ekosistem .eco4{margin-top:8px}
+#ekosistem .eco4 .card p{font-size:14.5px;line-height:1.4}
+#ekosistem .chev{margin-top:10px}
+.go .fx-up{animation:fxUp .6s cubic-bezier(.2,.8,.3,1.3) both;animation-delay:calc(.25s + var(--i)*.11s)}
+.go .fx-fade{animation:fxFade .5s ease both;animation-delay:calc(.3s + var(--i)*.14s)}
+.go .fx-bar{transform-origin:left;animation:fxBar 1.1s ease-out both;animation-delay:calc(.35s + var(--i)*.18s)}
+.go .fx-draw{stroke-dasharray:1;animation:fxDraw 1.6s ease-in-out both;animation-delay:calc(.2s + var(--i)*.08s)}
+.go .fx-dot{transform-box:fill-box;transform-origin:center;animation:fxDot .5s ease-out both;animation-delay:calc(1s + var(--i)*.15s)}
+.go .fx-beat{animation:fxBeat 2s ease-in-out infinite;animation-delay:calc(var(--i)*.3s)}
+@keyframes fxUp{from{opacity:0;translate:0 16px}}
+@keyframes fxFade{from{opacity:0}}
+@keyframes fxBar{from{transform:scaleX(0)}}
+@keyframes fxDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fxDot{from{opacity:0;transform:scale(0)}60%{transform:scale(1.6)}}
+@keyframes fxBeat{50%{scale:1.14}}
+@media (prefers-reduced-motion:reduce){.go [class*="fx-"]{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="prog" id="prog"></div>
 <header class="top">
   <div class="brand"><i class="dot"></i>ALP BRI · Kelompok 20</div>
-  <div class="acts"><a class="btn" href="#lampiran">Lampiran</a><button id="fsBtn" title="Layar penuh (F)">Layar penuh</button></div>
+  <div class="acts"><a class="btn" href="#lampiran">Lampiran</a><button type="button" id="sndBtn" class="ic" aria-pressed="false" aria-label="Suara" title="Suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="fsBtn" class="ic" title="Layar penuh (F)" aria-label="Layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
 </header>
 <nav class="chap" id="chap"></nav>
 
@@ -812,7 +875,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
    <div class="card reveal d4" style="border-top:4px solid var(--amber)"><h3>3 · Agen BRILink</h3><div class="k am">Branchless banking komunitas</div><p>Mitra lokal di permukiman/pasar yang mendekatkan layanan transaksi tunai, mengubah biaya tetap menjadi variabel, dan membuka layanan di luar jam bank.</p></div>
    <div class="card reveal d5" style="border-top:4px solid var(--g)"><h3>4 · Nasabah UMKM</h3><div class="k" style="color:#6FE0A9">Pusat nilai & penggerak ekonomi</div><p>Pedagang pasar, petani, dan pekerja yang membutuhkan akses modal kerja cepat, transaksi kas harian, dan pendampingan graduasi usaha.</p></div>
   </div>
-  <div class="rel reveal d4"><b>BRI Unit</b><i>→</i><b>Mantri BRI</b><i>→</i><b>Nasabah UMKM</b><span class="sep"></span><b>BRI Unit</b><i>→</i><b>Agen BRILink</b><i>→</i><b>Nasabah perorangan</b><span class="sep"></span></div>
+  <div class="rl reveal d4"><svg viewBox="-4 0 1208 64" role="img" aria-label="BRI Unit melayani Nasabah UMKM lewat Mantri BRI, dan Nasabah perorangan lewat Agen BRILink"><path class="rl-l" d="M500 32H450" stroke="#F6B23C"/><circle r="5" fill="#F6B23C" opacity="0"><set attributeName="opacity" to="1" begin="0.0s"/><animateMotion dur="1.4s" begin="0.0s" repeatCount="indefinite" path="M500 32H450"/></circle><circle r="5" fill="#F6B23C" opacity="0"><set attributeName="opacity" to="1" begin="0.7s"/><animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite" path="M500 32H450"/></circle><path class="rl-l" d="M250 32H200" stroke="#5EA2FF"/><circle r="5" fill="#5EA2FF" opacity="0"><set attributeName="opacity" to="1" begin="0.7s"/><animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite" path="M250 32H200"/></circle><circle r="5" fill="#5EA2FF" opacity="0"><set attributeName="opacity" to="1" begin="1.4s"/><animateMotion dur="1.4s" begin="1.4s" repeatCount="indefinite" path="M250 32H200"/></circle><path class="rl-l" d="M700 32H750" stroke="#F6B23C"/><circle r="5" fill="#F6B23C" opacity="0"><set attributeName="opacity" to="1" begin="0.0s"/><animateMotion dur="1.4s" begin="0.0s" repeatCount="indefinite" path="M700 32H750"/></circle><circle r="5" fill="#F6B23C" opacity="0"><set attributeName="opacity" to="1" begin="0.7s"/><animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite" path="M700 32H750"/></circle><path class="rl-l" d="M950 32H1000" stroke="#6FE0A9"/><circle r="5" fill="#6FE0A9" opacity="0"><set attributeName="opacity" to="1" begin="0.7s"/><animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite" path="M950 32H1000"/></circle><circle r="5" fill="#6FE0A9" opacity="0"><set attributeName="opacity" to="1" begin="1.4s"/><animateMotion dur="1.4s" begin="1.4s" repeatCount="indefinite" path="M950 32H1000"/></circle><g class="rl-n" style="animation-delay:0.8s;color:#5EA2FF"><rect x="0" y="4" width="200" height="56" rx="28" fill="#0B1E3D" stroke="#5EA2FF" stroke-width="2.5"/><circle cx="28" cy="32" r="20" fill="#5EA2FF"/><g transform="translate(16 20)" fill="none" stroke="#0B1E3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-11 16-11 16 0"/></g><text x="54" y="30" font-size="15" font-weight="800" fill="#fff">Nasabah perorangan</text><text x="54" y="47" font-size="11.5" fill="#9DB0CB">Tarik, setor, transfer</text></g><g class="rl-n" style="animation-delay:0.4s;color:#F6B23C"><rect x="250" y="4" width="200" height="56" rx="28" fill="#0B1E3D" stroke="#F6B23C" stroke-width="2.5"/><circle cx="278" cy="32" r="20" fill="#F6B23C"/><g transform="translate(266 20)" fill="none" stroke="#0B1E3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v11h16V10M2 10l3-7h14l3 7zM10 21v-6h4v6"/></g><text x="304" y="30" font-size="15" font-weight="800" fill="#fff">Agen BRILink</text><text x="304" y="47" font-size="11.5" fill="#9DB0CB">Layanan dekat warga</text></g><g class="rl-n" style="animation-delay:0s;color:#5EA2FF"><rect x="500" y="4" width="200" height="56" rx="28" fill="#0B1E3D" stroke="#5EA2FF" stroke-width="2.5"/><circle cx="528" cy="32" r="20" fill="#5EA2FF"/><g transform="translate(516 20)" fill="none" stroke="#0B1E3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9L12 3l9 6zM5 10v9M12 10v9M19 10v9M3 21h18"/></g><text x="554" y="30" font-size="15" font-weight="800" fill="#fff">BRI Unit</text><text x="554" y="47" font-size="11.5" fill="#9DB0CB">Pusat kendali</text></g><g class="rl-n" style="animation-delay:0.4s;color:#F6B23C"><rect x="750" y="4" width="200" height="56" rx="28" fill="#0B1E3D" stroke="#F6B23C" stroke-width="2.5"/><circle cx="778" cy="32" r="20" fill="#F6B23C"/><g transform="translate(766 20)" fill="none" stroke="#0B1E3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-11 16-11 16 0"/></g><text x="804" y="30" font-size="15" font-weight="800" fill="#fff">Mantri BRI</text><text x="804" y="47" font-size="11.5" fill="#9DB0CB">Survei &amp; pendampingan</text></g><g class="rl-n" style="animation-delay:0.8s;color:#6FE0A9"><rect x="1000" y="4" width="200" height="56" rx="28" fill="#0B1E3D" stroke="#6FE0A9" stroke-width="2.5"/><circle cx="1028" cy="32" r="20" fill="#6FE0A9"/><g transform="translate(1016 20)" fill="none" stroke="#0B1E3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v11h16V10M2 10l3-7h14l3 7zM10 21v-6h4v6"/></g><text x="1054" y="30" font-size="15" font-weight="800" fill="#fff">Nasabah UMKM</text><text x="1054" y="47" font-size="11.5" fill="#9DB0CB">Kredit &amp; graduasi usaha</text></g></svg></div>
  </div>
 </section>
 
@@ -857,7 +920,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
   <h2 class="h-l reveal d1">Penilaian Kelayakan Kredit bagi Nasabah tanpa Laporan Keuangan</h2>
   <p class="lead reveal d2">Sebagian besar nasabah adalah pelaku usaha mikro dan warga desa dengan literasi keuangan yang lebih rendah: pemilik warung, petani, pedagang kaki lima. Agar kredit tetap bisa disalurkan dan inklusi keuangan meluas, kelayakan dinilai lewat proses berikut:</p>
   <div class="steps">
-   <div class="card reveal d2"><div class="num">1</div><h3>Pre-screening</h3><p>Konfirmasi, isi LKN, cek SLIK, pinjaman program, dan RPC.</p></div>
+   <div class="card reveal d2"><div class="num">1</div><h3>Pre-screening</h3><p>Konfirmasi, isi LKN, cek SLIK, cek pinjaman program pemerintah yang masih berjalan (mis. KUR), dan RPC.</p></div>
    <div class="card reveal d3"><div class="num">2</div><h3>Survei usaha & rumah</h3><p>Omzet <b style="color:var(--ink)">ditaksir</b> Mantri dari wawancara, stok, nota, dan rekening.</p></div>
    <div class="card reveal d4"><div class="num">3</div><h3>Prakarsa di BRISPOT</h3><p>CRS scoring, analisa non-finansial, rekomendasi plafon.</p></div>
    <div class="card reveal d5"><div class="num">4</div><h3>Four Eyes Principles</h3><p>Pejabat pemutus ≠ pemrakarsa dan wajib OTS. Survei kedua bersama Kepala Unit.</p></div>
@@ -913,7 +976,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
     <div class="ft reveal d5"><b>F6</b><span>Menjadi agen BRILink <mark>menaikkan omzet warung</mark>.</span></div>
     <div class="ft reveal d5"><b>F7</b><span>Agen <mark>kurang termotivasi untuk naik kelas</mark>.</span></div>
     <div class="ft reveal d3"><b>F8</b><span>Sebagian besar usaha mikro <mark>tidak punya laporan keuangan</mark>.</span></div>
-    <div class="ft reveal d5"><b>F9</b><span>Uang usaha dan saldo agen <mark>tercampur dan tidak tercatat</mark>.</span></div>
+    <div class="ft reveal d5"><b>F9</b><span>Uang usaha, pribadi dan/atau saldo agen <mark>tercampur dan tidak tercatat</mark>.</span></div>
    </div>
   </div>
   <p class="src">Sumber: B1 deck ALP Kel. 20.</p>
@@ -1009,6 +1072,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
  <div class="wrap">
   <div class="eyebrow reveal">Pemilihan proyek · 6 kriteria berbobot</div>
   <h2 class="h-l reveal d1">Solusi Terpilih: Optimalisasi Stroberi Kasir</h2>
+  <p class="pl-why reveal d2">Memanfaatkan platform digital existing milik BRI (Stroberi Kasir) sebagai ekosistem Pencatatan Keuangan Digital untuk Meningkatkan Literasi Keuangan dan Objektivitas Penilaian Kredit UMKM. Data transaksi kas yang tercatat langsung masuk ke ekosistem data BRI yang dapat dimanfaatkan untuk credit scoring dan Early Warning System (EWS) bagi Mantri.</p>
   <div class="score reveal d2">
    <div class="srow win"><span>A · Optimalisasi Stroberi Kasir</span><div class="ltrack"><i data-w="91%" style="background:linear-gradient(90deg,#1F6FE0,#5EA2FF)"></i></div><b>4,30</b></div>
    <div class="srow"><span>C · Pendampingan Mantri & Agen</span><div class="ltrack"><i data-w="77%" style="background:#3B5C8F"></i></div><b>3,85</b></div>
@@ -1166,14 +1230,13 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
     <div class="scores"><div><b>5<small>/5</small></b><span>Kemudahan pakai</span></div><div><b>5<small>/5</small></b><span>Manfaat untuk usaha</span></div><div><b>5<small>/5</small></b><span>Kejelasan quick guide</span></div><div><b>5<small>/5</small></b><span>Minat melanjutkan</span></div></div>
     <p class="quote">“Sangat membantu dan lebih praktis dalam hal mencatat.”</p></div>
   </div>
-  <table class="dk kpi reveal d3">
+  <div class="kp"><table class="dk kpi reveal d3">
    <tr><th>KPI / hipotesis</th><th>Target</th><th>UMKM 1</th><th>UMKM 2</th></tr>
    <tr><td>Adopsi aplikasi</td><td>2 UMKM</td><td><span class="pill ok">Tercapai</span> memakai 14 hari</td><td><span class="pill ok">Tercapai</span> memakai selama pilot</td></tr>
    <tr><td>Tugas dasar aplikasi</td><td>3 dari 3 tugas</td><td><span class="pill ok">Tercapai</span> mudah setelah produk masuk katalog</td><td><span class="pill ok">Tercapai</span> bisa tambah produk setelah dipandu</td></tr>
    <tr><td>Konsistensi mencatat</td><td>≥4 hari/minggu</td><td><span class="pill part">Sebagian</span> 6 dari 9 hari terakhir tercatat</td><td><span class="pill part">Sebagian</span> hanya saat pemilik di warung</td></tr>
-   <tr><td>Tanpa biaya</td><td>Mulai tanpa biaya</td><td><span class="pill part">Sebagian</span> loading & gagal bayar mengganggu</td><td><span class="pill part">Sebagian</span> terasa menambah pekerjaan</td></tr>
-  </table>
-  <p class="lead reveal d4" style="font-size:15px"><b style="color:var(--ink)">Keputusan sementara: lanjut dengan perbaikan.</b> Hambatan utama: loading & gagal bayar, kas harian reset ke 0, fitur tambah produk, dan lupa mencatat saat ramai.</p>
+  </table><div class="kd reveal d3"><h3>Kendala &amp; tantangan UMKM pilot</h3><p><b>UMKM 1</b>Loading &amp; gagal bayar mengganggu</p><p><b>UMKM 2</b>Pencatatan terasa menambah pekerjaan</p><p><b>Lainnya</b>Kas harian reset ke 0, fitur tambah produk, dan lupa mencatat saat ramai</p></div></div>
+  <p class="lead reveal d4" style="font-size:15px"><b style="color:var(--ink)">Keputusan sementara: lanjut dengan perbaikan.</b></p>
   <p class="src">Foto: dokumentasi kunjungan pilot. Sumber: Form Evaluasi UX Stroberi Kasir (n = 1 per UMKM) & konfirmasi WhatsApp (D5).</p>
  </div>
 </section>
@@ -2641,6 +2704,66 @@ fitAll();
 addEventListener('load',fitAll);addEventListener('resize',later);addEventListener('orientationchange',later);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
 if(window.ResizeObserver){const ro=new ResizeObserver(later);list().forEach(s=>ro.observe(s.querySelector(':scope>.wrap')))}
+})();
+</script>
+<script>
+(()=>{
+const c=document.getElementById('cover'),b=document.getElementById('sndBtn');
+let ac,out,noise,on=false,vis=true,timer=null,step=0,next=0;
+function tone(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)}
+function shake(t,v){const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();s.buffer=noise;f.type='highpass';f.frequency.value=6000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+.08)}
+// irama ceria: 4 birama, not MIDI (0 = jeda)
+const mel=[72,0,76,79,0,76,81,79, 77,0,81,84,0,81,79,0, 76,0,79,83,0,79,84,83, 81,79,77,74,79,0,84,0],bass=[48,53,52,55],hz=n=>440*Math.pow(2,(n-69)/12),E=60/128/2;
+function play(){while(next<ac.currentTime+.2){const i=step%32,bar=i>>3,t=next;
+ if(mel[i]){tone(hz(mel[i]),t,.28,.16,'triangle');tone(hz(mel[i])*4,t,.07,.025)}
+ if(i%2===0)tone(hz(bass[bar]+(i%4?7:0)),t,.22,.2);
+ if(i%4===2)[12,16,19].forEach(k=>tone(hz(bass[bar]+k),t,.12,.035,'square'));
+ shake(t,i%2?.09:.04);
+ if(i===30){[1568,2093,2637].forEach((f,k)=>tone(f,t+k*.04,.6,.06));shake(t,.25)}
+ step++;next+=E}}
+function sync(){const run=on&&vis&&!document.hidden;
+ if(run&&!timer){ac.resume();step=0;next=ac.currentTime+.05;play();timer=setInterval(play,60)}
+ else if(!run&&timer){clearInterval(timer);timer=null;ac.suspend()}}
+b.onclick=()=>{on=!on;b.setAttribute('aria-pressed',on);
+ if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination);noise=ac.createBuffer(1,ac.sampleRate/10,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ sync()};
+new IntersectionObserver(a=>{vis=a[a.length-1].intersectionRatio>.5;b.hidden=!vis;sync()},{threshold:[0,.5,.6]}).observe(c);
+document.addEventListener('visibilitychange',sync);
+})();
+// zoom gambar alur
+(()=>{
+const f=document.querySelector('#alur .flowimg'),bar=document.createElement('div');let z=1,base=0,drag=null;
+bar.className='zm';bar.innerHTML='<button type="button" aria-label="Perkecil">−</button><output>100%</output><button type="button" aria-label="Perbesar">+</button><button type="button">Reset</button><span>Geser gambar saat diperbesar</span>';
+f.before(bar);
+const imgs=[...f.querySelectorAll('img')],cur=()=>imgs.find(i=>i.style.display!=='none');
+function reset(){z=1;imgs.forEach(i=>{i.style.width=i.style.maxWidth=i.style.maxHeight=''});f.style.height='';f.classList.remove('zin');bar.querySelector('output').textContent='100%'}
+function set(n){n=Math.min(4,Math.max(1,n));if(n===1)return reset();const i=cur();if(z===1){base=i.offsetWidth;f.style.height=f.offsetHeight+'px'}
+ z=n;i.style.maxWidth=i.style.maxHeight='none';i.style.width=base*z+'px';f.classList.add('zin');bar.querySelector('output').textContent=Math.round(z*100)+'%'}
+const [m,p,r]=bar.querySelectorAll('button');m.onclick=()=>set(z-.5);p.onclick=()=>set(z+.5);r.onclick=reset;
+document.querySelectorAll('#alur .tb').forEach(t=>t.addEventListener('click',reset));
+f.ondblclick=()=>set(z===1?2:1);
+f.onpointerdown=e=>{if(z>1&&e.pointerType==='mouse'){e.preventDefault();drag=[e.clientX+f.scrollLeft,e.clientY+f.scrollTop];f.setPointerCapture(e.pointerId)}};
+f.onpointermove=e=>{if(drag){f.scrollLeft=drag[0]-e.clientX;f.scrollTop=drag[1]-e.clientY}};
+f.onpointerup=f.onpointercancel=()=>drag=null;
+})();
+</script>
+<script>
+(()=>{
+const skip=['cover','sampul','tim','penutup','bab1','bab2','bab3','ekosistem','nilai'];
+const secs=[...document.querySelectorAll('section.scene')].filter(s=>!skip.includes(s.id));
+secs.forEach(s=>{
+ const add=(sel,cls)=>s.querySelectorAll(sel).forEach((e,i)=>{if(e.classList.contains('reveal')||getComputedStyle(e).animationName!=='none')return;e.classList.add(cls);e.style.setProperty('--i',i%12)});
+ add('.stats .stat,.vf .ft,.ie .q,.tline .tw,.layer li,.pipe .pn,.road>*,.olx li,.pcs li,.sig .s,.jh,.sg,.wy .n,.tl>div,.scores>div,.kd p,.pillar li','fx-up');
+ add('table tbody tr,.wy .ar','fx-fade');
+ add('.bars3 i,.ltrack i','fx-bar');
+ add('.num,.arr2,.pa,.vd b,.emo','fx-beat');
+ s.querySelectorAll('svg path,svg line,svg polyline').forEach((e,i)=>{const c=getComputedStyle(e);
+  if(c.stroke==='none'||c.strokeDasharray!=='none'||c.animationName!=='none'||e.closest('defs,marker')||e.hasAttribute('pathLength'))return;
+  e.setAttribute('pathLength','1');e.classList.add('fx-draw');e.style.setProperty('--i',i%20)});
+ add('svg circle','fx-dot');
+});
+const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.intersectionRatio>=.3)e.target.classList.add('go');else if(!e.isIntersecting)e.target.classList.remove('go')}),{threshold:[0,.3]});
+secs.forEach(s=>io.observe(s));
 })();
 </script>
 </body>
