@@ -421,7 +421,7 @@ table.dk.ft tr.sec td{background:#0B1E3D;font-size:11px;letter-spacing:.08em;tex
 @media screen{
  html.fit #cover{height:100vh;min-height:100vh;overflow:hidden}
  html.fit .scene:not(#cover){height:100vh;min-height:100vh;overflow:hidden;box-sizing:border-box;padding:60px 0 22px;justify-content:center}
- html.fit .scene:not(#cover)>.wrap{flex:none;width:var(--fw,1120px);max-width:none;transform:scale(var(--fs,1));transform-origin:center center}
+ html.fit .scene:not(#cover):not([id^="video"])>.wrap{flex:none;width:var(--fw,1120px);max-width:none;transform:scale(var(--fs,1));transform-origin:center center}
 }
 #cover.cv-off *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){#cover *{animation:none!important}}
@@ -791,7 +791,7 @@ new IntersectionObserver(es=>es.forEach(e=>{sec.classList.toggle('cv-off',!e.isI
 <section class="scene" id="video" data-chap="Video intro">
  <div class="wrap center">
   <div class="eyebrow reveal">Video intro · Kelompok 20</div>
-  <div class="vid reveal d1"><iframe data-src="https://drive.google.com/file/d/1jLCqde9XaiwsobMEjx50tEVNY0xjqr83/preview" title="Video intro Kelompok 20" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+  <div class="vid reveal d1"><iframe data-src="https://drive.google.com/file/d/1_4XyRNK9tlp60l4NEovq9LHwpXEdSIlO/preview" title="Video intro Kelompok 20" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
  </div>
 </section>
 
@@ -1346,7 +1346,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
 <section class="scene" id="video-penutup" data-chap="Video penutup">
  <div class="wrap center">
   <div class="eyebrow reveal">Video penutup · Kelompok 20</div>
-  <div class="vid reveal d1"><iframe data-src="https://drive.google.com/file/d/1Db1Zk__BfhJe30tNXSekuVOue2MPWX9W/preview" title="Video penutup Kelompok 20" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+  <div class="vid reveal d1"><iframe data-src=" https://drive.google.com/file/d/1hu7_ctrakJQJH-ydqAbsLm4dInAXlP55/preview" title="Video penutup Kelompok 20" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
  </div>
 </section>
 
@@ -2722,16 +2722,17 @@ document.querySelectorAll('.tabs .tb').forEach(b=>b.onclick=()=>{document.queryS
 (()=>{
 const root=document.documentElement,TOP=60,BOT=22,SIDE=76,MAXW=1760,STEP=80;
 let t=0;
-const list=()=>[...document.querySelectorAll('.scene')].filter(s=>s.id!=='cover'&&s.querySelector(':scope>.wrap'));
+const CAP=2.4;
+const list=()=>[...document.querySelectorAll('.scene')].filter(s=>s.id!=='cover'&&!s.id.startsWith('video')&&s.querySelector(':scope>.wrap'));
 const active=()=>innerWidth>=900&&innerWidth>innerHeight*1.05;
 function fitOne(sc){
  const w=sc.querySelector(':scope>.wrap'),aw=innerWidth-SIDE*2,ah=innerHeight-TOP-BOT;
  let best={s:0,fw:1120};
  for(let fw=1120;fw<=MAXW;fw+=STEP){
   w.style.setProperty('--fw',fw+'px');
-  const s=Math.min(1,aw/fw,ah/w.offsetHeight);
+  const s=Math.min(CAP,aw/fw,ah/w.offsetHeight);
   if(s>best.s+.004)best={s,fw};
-  if(s>=1)break;
+  if(s>=CAP)break;
  }
  w.style.setProperty('--fw',best.fw+'px');w.style.setProperty('--fs',best.s.toFixed(4));
  sc.dataset.fit=best.s.toFixed(2);
@@ -2842,6 +2843,14 @@ if(!d.requestFullscreen)b.hidden=true;
 window.dashFs=()=>document.fullscreenElement===d?document.exitFullscreen():d.requestFullscreen();
 b.onclick=window.dashFs;
 document.addEventListener('fullscreenchange',()=>b.textContent=document.fullscreenElement===d?'✕ Keluar':'⛶ Layar penuh');
+})();
+</script>
+<script>
+(()=>{
+// cover ikut membesar di layar besar
+const els=document.querySelectorAll('#cover>div,#cover>h1');
+const f=()=>{const z=Math.max(1,Math.min(2.4,innerWidth/1300,innerHeight/850));els.forEach(e=>e.style.zoom=z)};
+addEventListener('resize',f);f();
 })();
 </script>
 </body>
