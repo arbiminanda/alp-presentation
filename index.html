@@ -598,6 +598,8 @@ table.dk.smp tr.me td{background:#143A75;color:#fff;font-weight:700}
 #demo .demo .bar{display:flex;align-items:center}
 #demo .demo:fullscreen{display:flex;flex-direction:column;width:100vw;height:100vh;max-width:none;margin:0;border-radius:0;background:#fff}
 #demo .demo:fullscreen iframe{flex:1;width:100%;height:auto!important;max-height:none}
+#video .wrap,#video-penutup .wrap{max-width:none;width:100%}
+.vid{width:min(96vw,calc((100vh - 150px)*16/9));margin-top:10px}
 </style>
 </head>
 <body>
@@ -789,7 +791,6 @@ new IntersectionObserver(es=>es.forEach(e=>{sec.classList.toggle('cv-off',!e.isI
  <div class="wrap center">
   <div class="eyebrow reveal">Video intro · Kelompok 20</div>
   <div class="vid reveal d1"><iframe data-src="https://drive.google.com/file/d/1jLCqde9XaiwsobMEjx50tEVNY0xjqr83/preview" title="Video intro Kelompok 20" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-  <p class="vid-l"><a href="https://drive.google.com/file/d/1jLCqde9XaiwsobMEjx50tEVNY0xjqr83/view" target="_blank" rel="noopener">Video tidak muncul? Buka di Google Drive</a></p>
  </div>
 </section>
 
@@ -1341,6 +1342,13 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
 </section>
 
 <!-- ============ 21. PENUTUP ============ -->
+<section class="scene" id="video-penutup" data-chap="Video penutup">
+ <div class="wrap center">
+  <div class="eyebrow reveal">Video penutup · Kelompok 20</div>
+  <div class="vid reveal d1"><iframe data-src="https://drive.google.com/file/d/1Db1Zk__BfhJe30tNXSekuVOue2MPWX9W/preview" title="Video penutup Kelompok 20" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+ </div>
+</section>
+
 <section class="scene" id="penutup" data-chap="Penutup">
  <div class="wrap center">
   <svg class="tk-g reveal" viewBox="0 0 420 180" aria-hidden="true"><rect class="tk-bar" style="animation-delay:0.0s" x="70" y="105" width="60" height="45" rx="8" fill="#1F6FE0"/><text x="100" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#9DB0CB">Catat</text><circle class="tk-coin" style="animation-delay:0.0s" cx="100" cy="92" r="9" fill="#F6B23C"/><rect class="tk-bar" style="animation-delay:0.6s" x="180" y="70" width="60" height="80" rx="8" fill="#3E86F0"/><text x="210" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#9DB0CB">Terpantau</text><circle class="tk-coin" style="animation-delay:0.6s" cx="210" cy="57" r="9" fill="#F6B23C"/><rect class="tk-bar" style="animation-delay:1.2s" x="290" y="30" width="60" height="120" rx="8" fill="#5EA2FF"/><text x="320" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#9DB0CB">Tumbuh</text><circle class="tk-coin" style="animation-delay:1.2s" cx="320" cy="17" r="9" fill="#F6B23C"/><path d="M40 150H380" stroke="#2A4A78" stroke-width="2"/></svg>
@@ -1519,7 +1527,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
   <!-- C1 C2 -->
   <div class="ap" id="c1" data-t="C1–C2 · Pemilihan ide">
    <div class="k">C1–C2 · Ideasi & pemilihan proyek</div>
-   <h2>Dari 8 ide, optimalisasi Stroberi Kasir meraih skor tertinggi (4,55)</h2>
+   <h2>Dari 8 ide, optimalisasi Stroberi Kasir meraih skor tertinggi (4,30)</h2>
    <div class="pg g2" style="align-items:start">
     <table class="pp">
      <tr><th>#</th><th>Ide solusi</th><th>Kuadran</th></tr>
@@ -2784,7 +2792,7 @@ f.onpointerup=f.onpointercancel=()=>drag=null;
 </script>
 <script>
 (()=>{
-const skip=['cover','sampul','tim','penutup','bab1','bab2','bab3','ekosistem','nilai'];
+const skip=['video','video-penutup','cover','sampul','tim','penutup','bab1','bab2','bab3','ekosistem','nilai'];
 const secs=[...document.querySelectorAll('section.scene')].filter(s=>!skip.includes(s.id));
 secs.forEach(s=>{
  const add=(sel,cls)=>s.querySelectorAll(sel).forEach((e,i)=>{if(e.classList.contains('reveal')||getComputedStyle(e).animationName!=='none')return;e.classList.add(cls);e.style.setProperty('--i',i%12)});
@@ -2818,8 +2826,8 @@ addEventListener('scroll',state,{passive:true});addEventListener('resize',state)
 <script>
 (()=>{
 // video dimuat saat slide tampil, dan dihentikan saat ditinggalkan
-const v=document.getElementById('video'),f=v.querySelector('iframe');
-new IntersectionObserver(a=>{const e=a[a.length-1];if(e.intersectionRatio>=.3){if(!f.src)f.src=f.dataset.src}else if(!e.isIntersecting&&!document.fullscreenElement&&f.src)f.removeAttribute('src'),f.replaceWith(f)},{threshold:[0,.3]}).observe(v);
+document.querySelectorAll('#video,#video-penutup').forEach(v=>{const f=v.querySelector('iframe');
+new IntersectionObserver(a=>{const e=a[a.length-1];if(e.intersectionRatio>=.3){if(!f.src)f.src=f.dataset.src}else if(!e.isIntersecting&&!document.fullscreenElement&&f.src)f.removeAttribute('src'),f.replaceWith(f)},{threshold:[0,.3]}).observe(v)});
 const d=document.querySelector('#demo .demo'),b=d.querySelector('.dfs');
 if(!d.requestFullscreen)b.hidden=true;
 b.onclick=()=>document.fullscreenElement?document.exitFullscreen():d.requestFullscreen();
