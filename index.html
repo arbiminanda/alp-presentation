@@ -586,6 +586,11 @@ table.dk.smp tr.me td{background:#143A75;color:#fff;font-weight:700}
 .gate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;border:0;cursor:pointer;background:#06132Ad9;color:#fff;font:inherit;font-size:20px;font-weight:800}
 .gate span{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:#0857C3;font-size:30px;animation:gateP 1.6s ease-in-out infinite}
 @keyframes gateP{50%{transform:scale(1.1)}}
+.pnav{position:fixed;right:20px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;gap:8px}
+.pnav button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff55;background:#0857C3;color:#fff;cursor:pointer;box-shadow:0 4px 14px #0004}
+.pnav button:disabled{opacity:.35;cursor:default}
+.pnav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+@media print{.pnav{display:none}}
 </style>
 </head>
 <body>
@@ -2778,6 +2783,20 @@ secs.forEach(s=>{
 });
 const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.intersectionRatio>=.3)e.target.classList.add('go');else if(!e.isIntersecting)e.target.classList.remove('go')}),{threshold:[0,.3]});
 secs.forEach(s=>io.observe(s));
+})();
+</script>
+<script>
+(()=>{
+const all=()=>[...document.querySelectorAll('.scene')].filter(s=>s.offsetParent!==null);
+const n=document.createElement('nav');n.className='pnav';n.setAttribute('aria-label','Navigasi section');
+n.innerHTML='<button type="button" aria-label="Section sebelumnya" title="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" aria-label="Section berikutnya" title="Berikutnya"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>';
+document.body.appendChild(n);
+const [p,x]=n.children;
+function move(d){const l=all(),t=l.map(s=>s.getBoundingClientRect().top);
+ const s=d>0?l.find((e,i)=>t[i]>10):l.filter((e,i)=>t[i]<-10).pop();if(s)s.scrollIntoView({behavior:'smooth'})}
+p.onclick=()=>move(-1);x.onclick=()=>move(1);
+function state(){const l=all();p.disabled=l[0].getBoundingClientRect().top>-10;x.disabled=l[l.length-1].getBoundingClientRect().top<10}
+addEventListener('scroll',state,{passive:true});addEventListener('resize',state);state();
 })();
 </script>
 </body>
