@@ -601,6 +601,13 @@ table.dk.smp tr.me td{background:#143A75;color:#fff;font-weight:700}
 #video .wrap,#video-penutup .wrap{max-width:none;width:100%}
 .vid{width:min(96vw,calc((100vh - 150px)*16/9));margin-top:10px}
 @media (max-height:900px){.chap{gap:3px}.chap a{padding-top:0;padding-bottom:0;line-height:1}.chap a i{width:7px;height:7px}.chap a.on i{height:16px}}
+#akar .wy{margin-top:16px}
+#akar .wy .ml,#akar .wy .n{font-size:15px;padding:12px 14px}
+#akar .wy .ml b,#akar .wy .n h4,#akar .wy .n.rt h4{font-size:14px}
+#akar .wy .n em{font-size:13px}
+#akar .wy .dp{font-size:13px}
+#akar .qbox .eyebrow{font-size:11px;margin-bottom:4px}
+#akar .qbox h3{font-size:15.5px;line-height:1.45;margin:0}
 </style>
 </head>
 <body>
@@ -1070,7 +1077,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
    <div><b>Uji balik dengan “maka” · A:</b> mencatat belum bermanfaat bagi UMKM → maka transaksi tidak tercatat rutin → maka BRI tak punya data usaha → maka yang dipantau hanya angsuran → maka penurunan usaha baru terlihat saat menunggak <span class="okk">✓</span></div>
    <div><b>Uji balik dengan “maka” · B:</b> monitoring dirancang reaktif → maka kunjungan ikut jadwal angsuran → maka yang dipantau hanya angsuran → maka Mantri tak tahu kondisi usaha → maka masalah baru terlihat saat menunggak <span class="okk">✓</span></div>
   </div> -->
-  <div class="qbox reveal d4" style="margin-top:20px;padding:30px 36px">
+  <div class="qbox reveal d4" style="margin-top:14px;padding:12px 20px">
    <div class="eyebrow" style="color:var(--blue2)">Problem statement</div>
    <h3 class="h-m">Bagaimana BRI dapat mendeteksi penurunan usaha debitur mikro sebelum angsuran menunggak, sehingga kredit bermasalah di bulan ke 12-24 setelah pencairan bisa ditekan, mengingat data usaha debitur belum terbentuk dan monitoring masih mengikuti jadwal angsuran?</h3>
   </div>
@@ -1120,8 +1127,8 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
   <h2 class="h-l reveal d1">Project Canvas dan Rencana Kerja</h2>
   <div class="cards c3" style="margin-top:24px">
    <div class="card reveal d1"><h3>Tujuan SMART</h3><ul><li><b>S: </b> Fitur Stroberi Kasir untuk pembiasaan pencatatan harian UMKM</li><li><b>M: </b> 2 UMKM, mencatat ≥4 hari/minggu</li><li><b>A: </b> Tanpa perombakan core IT</li><li><b>R: </b> Uji syarat pertama EWS:data omzet terbentuk</li><li><b>T: </b> Uji & evaluasi 4 minggu</li></ul></div>
-   <div class="card reveal d2"><h3>KPI pilot</h3><table class="mini"><tr><td>Adoption rate</td><td>0 → 2 UMKM</td></tr><tr><td>Fitur dasar & laporan</td><td>0 → 3 dari 3 tugas</td></tr></table><h3 style="margin-top:14px">Owner</h3><p>EVP Micro Business Division</p></div>
-   <div class="card reveal d3"><h3>Deliverable</h3><ul><li>Alur aktivitas Mantri dalam sosialisasi Stroberi Kasir</li><li>Quick Guide aplikasi</li><li>SOP penyesuaian Mantri</li><li>Prototipe Dashboard EWS untuk Mantri</li><li>Laporan micro-pilot</li></ul></div>
+   <div class="card reveal d2"><h3>KPI pilot</h3><table class="mini"><tr><td>Adoption rate</td><td>0 → 2 UMKM</td></tr><tr><td>Fitur dasar & laporan</td><td>0 → 3 dari 3 tugas</td></tr><tr><td>Konsistensi mencatat</td><td>0 → 4 hari/minggu</td></tr></table><h3 style="margin-top:14px">Owner</h3><p>EVP Micro Business Division</p></div>
+   <div class="card reveal d3"><h3>Deliverable</h3><ul><li>Alur aktivitas Mantri dalam sosialisasi Stroberi Kasir</li><li>Quick Guide aplikasi</li><li>Prototipe Dashboard EWS untuk Mantri</li><li>Laporan micro-pilot</li></ul></div>
   </div>
   <div class="tline reveal d3">
    <div class="tw"><span>M6–M7</span><b>Validasi masalah & data</b></div>
@@ -1149,7 +1156,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
    <tr><th>Potensi risiko</th><th>Mitigasi</th></tr>
    <tr><td>UMKM pasif/lupa mencatat</td><td style="font-weight:400">Alur disederhanakan, Quick Guide, reminder WA</td></tr>
    <tr><td>Mantri terbebani tugas pendampingan</td><td style="font-weight:400">SOP jelas, monitoring online, tim ad-hoc sosialisasi bila perlu</td></tr>
-   <tr><td>Mantri & Kaunit sibuk</td><td style="font-weight:400">Wawancara efisien & fleksibel; data anonim untuk kebutuhan akademik</td></tr>
+   <tr><td>Retensi UMKM</td><td style="font-weight:400">Poin konsistensi yang bisa ditukar hadiah, ringkasan laba mingguan otomatis</td></tr>
   </table>
   <p class="src">Sumber: C4 & C6 deck ALP Kel. 20.</p>
  </div>
@@ -1163,7 +1170,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
   <div class="layers">
    <div class="layer reveal d2" style="border-color:var(--amber)"><div class="lk am">Lapis 1 · nilai sosial</div><h3>Literasi keuangan UMKM</h3><ul><li>Kebiasaan mencatat pemasukan & pengeluaran</li><li>Kas usaha terpisah dari kas pribadi</li><li>Laporan laba-rugi gratis di HP</li><li>Riwayat usaha untuk pengajuan kredit berikutnya</li></ul></div>
    <div class="arr2 reveal d3">→<small>catatan kas harian</small></div>
-   <div class="layer reveal d4" style="border-color:var(--blue2)"><div class="lk hl">Lapis 2 · nilai bagi BRI</div><h3>EWS pemantauan kualitas kredit</h3><ul><li>Omzet mingguan terbaca sebelum jatuh tempo</li><li>Mantri memprioritaskan debitur Kuning & Merah</li><li>Survei berbasis data, bukan hanya taksiran</li><li>Potensi NPL, CKPN & biaya penagihan turun</li></ul></div>
+   <div class="layer reveal d4" style="border-color:var(--blue2)"><div class="lk hl">Lapis 2 · nilai bagi BRI</div><h3>EWS pemantauan kualitas kredit</h3><ul><li>Omzet mingguan terbaca sebelum jatuh tempo</li><li>Mantri memprioritaskan debitur Kuning & Merah</li><li>Survei berbasis data, bukan hanya taksiran</li><li>Menjaga nilai NPL, CKPN & biaya penagihan</li></ul></div>
   </div>
   <p class="src">Sumber: C2, C7 & D1 deck ALP Kel. 20. Manfaat lapis 2 adalah hipotesis yang diuji bertahap.</p>
  </div>
@@ -1237,7 +1244,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
  <text x="212" y="304" text-anchor="middle" font-size="10" fill="#9DB0CB">BIAYA → (gratis ke berlangganan per outlet)</text>
  <text transform="translate(14 150) rotate(-90)" text-anchor="middle" font-size="10" fill="#9DB0CB">LINGKUP FITUR →</text>
 </svg><table class="dk smp"><thead><tr><th>Aplikasi</th><th>Biaya</th><th>Syarat daftar</th><th>Fitur</th></tr></thead><tbody><tr class=me><td>Stroberi Kasir</td><td>Gratis</td><td>Nomor HP dan nama</td><td>Dasar</td></tr><tr><td>BukuWarung</td><td>Gratis</td><td>KTP dan selfie KTP</td><td>Dasar, plus EDC, PPOB, dan pinjaman</td></tr><tr><td>Qasir</td><td>Tahunan, rendah</td><td>Akun dan langganan</td><td>Cukup lengkap untuk usaha makanan</td></tr><tr><td>majoo &amp; Moka</td><td>Langganan bulanan</td><td>Akun dan langganan</td><td>Paling lengkap</td></tr></tbody></table></div>
-  <div class="pcs reveal d4"><div class="pc up"><h3>✓ Kelebihan Stroberi Kasir</h3><ul><li><b>Gratis seluruhnya</b><span>Termasuk multi-outlet dan laporan laba rugi</span></li><li><b>Paling mudah daftar</b><span>Cukup nomor HP dan nama</span></li><li><b>Bisa catat manual</b><span>Cocok untuk warung tanpa katalog barang</span></li><li><b>Didampingi BRI</b><span>Lewat Mantri dan program Wirausaha Brilian</span></li></ul></div><div class="pc down"><h3>– Kekurangan Stroberi Kasir</h3><ul><li><b>Pembayaran terbatas</b><span>QRIS statis, tanpa EDC dan mode offline</span></li><li><b>Belum ada fitur pelanggan</b><span>Tanpa poin loyalitas dan promosi</span></li><li><b>Belum ada fitur karyawan</b><span>Tanpa absensi, komisi, dan shift</span></li><li><b>Belum ada kanal online</b><span>Tanpa GoFood, GrabFood, dan toko online</span></li></ul></div></div>
+  <div class="pcs reveal d4"><div class="pc up"><h3>✓ Kelebihan Stroberi Kasir</h3><ul><li><b>Gratis seluruhnya</b><span>Termasuk multi-outlet dan laporan laba rugi</span></li><li><b>Paling mudah daftar</b><span>Cukup nomor HP dan nama</span></li><li><b>Bisa catat manual</b><span>Cocok untuk warung tanpa katalog barang</span></li></ul></div><div class="pc down"><h3>– Kekurangan Stroberi Kasir</h3><ul><li><b>Pembayaran terbatas</b><span>QRIS statis, tanpa EDC dan mode offline</span></li><li><b>Belum ada fitur pelanggan</b><span>Tanpa poin loyalitas dan promosi</span></li><li><b>Belum ada fitur karyawan</b><span>Tanpa absensi, komisi, dan shift</span></li><li><b>Belum ada kanal online</b><span>Tanpa GoFood, GrabFood, dan toko online</span></li></ul></div></div>
   <p class="src">Sumber: scraping 843 ulasan Google Play Store (D2) dan perbandingan fitur Stroberi Kasir dengan kompetitor (D2); proses monitoring pilot (D3), deck ALP Kel. 20.</p>
  </div>
 </section>
