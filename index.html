@@ -608,6 +608,32 @@ table.dk.smp tr.me td{background:#143A75;color:#fff;font-weight:700}
 #akar .wy .dp{font-size:13px}
 #akar .qbox .eyebrow{font-size:11px;margin-bottom:4px}
 #akar .qbox h3{font-size:15.5px;line-height:1.45;margin:0}
+.rv-2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:18px}
+.rv-2e{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.rv-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.rv-col{display:grid;gap:14px;align-content:start}
+.rv-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rv-c{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--blue2);border-radius:14px;padding:14px 18px}
+.rv-g{border-top-color:var(--blue2)}
+.rv-k{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;color:var(--amber)}
+.rv-c p{font-size:15px;line-height:1.45;margin:0}
+.rv-c ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5}
+.rv-st{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+.rv-st li{counter-increment:s;font-size:14px;line-height:1.4;color:var(--muted);padding-left:34px;position:relative}
+.rv-st li:before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--blue2);color:#0B1E3D;font-weight:800;display:grid;place-items:center;font-size:13px}
+.rv-st b{display:block;color:var(--ink);font-size:15px}
+.rv-o{margin-top:10px!important;font-weight:700;color:var(--amber);font-size:14px!important}
+.rv-flow{display:flex;align-items:stretch;gap:10px;margin-top:18px}
+.rv-flow i{align-self:center;font-style:normal;font-size:26px;color:var(--blue2);font-weight:800}
+.rv-s{flex:1;background:#0857C3;border-radius:14px;padding:14px 16px}
+.rv-s b{display:block;font-size:16px}.rv-s span{font-size:13.5px;color:#DCE9FF}
+.rv-lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.rv-lv div{background:#ffffff0d;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.35;color:var(--muted)}
+.rv-lv b{display:block;color:var(--ink);font-size:13.5px}
+.rv-chg{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.rv-chg b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.rv-chg span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700}
+@media (max-width:900px){.rv-2,.rv-2e,.rv-3,.rv-pair{grid-template-columns:1fr}.rv-flow{flex-direction:column}.rv-flow i{transform:rotate(90deg)}}
 </style>
 </head>
 <body>
@@ -1172,6 +1198,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
    <div class="arr2 reveal d3">→<small>catatan kas harian</small></div>
    <div class="layer reveal d4" style="border-color:var(--blue2)"><div class="lk hl">Lapis 2 · nilai bagi BRI</div><h3>EWS pemantauan kualitas kredit</h3><ul><li>Omzet mingguan terbaca sebelum jatuh tempo</li><li>Mantri memprioritaskan debitur Kuning & Merah</li><li>Survei berbasis data, bukan hanya taksiran</li><li>Menjaga nilai NPL, CKPN & biaya penagihan</li></ul></div>
   </div>
+  <div class="rv-chg reveal d4"><b>Yang berubah dari proses bisnis</b><span>Monitoring reaktif → prediktif</span><span>Kunjungan acak → tertarget</span><span>Catatan terpisah → data terintegrasi</span></div>
   <p class="src">Sumber: C2, C7 & D1 deck ALP Kel. 20. Manfaat lapis 2 adalah hipotesis yang diuji bertahap.</p>
  </div>
 </section>
@@ -1188,7 +1215,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
    </div>
    <svg class="bab-an reveal d2" viewBox="0 0 200 185" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 160C60 160 55 100 100 100S140 50 175 50" stroke-dasharray="2 12"/><path d="M175 50V14L198 24L175 34" stroke="#F6B23C"/><circle cx="20" cy="160" r="8" fill="#fff"/><circle cx="100" cy="100" r="8" fill="#fff"/><circle class="an-walk" r="13" fill="#F6B23C"/></svg>
   </div>
-  <ol class="bab-list reveal d3"><li><a href="#alur">Alur Mantri baru</a></li><li><a href="#aplikasi">Aplikasi</a></li><li><a href="#pilot">Hasil pilot</a></li><li><a href="#demo">Dashboard EWS</a></li><li><a href="#dampak">Impact assessment</a></li><li><a href="#perbaikan">Rekomendasi</a></li><li><a href="#penutup">Penutup</a></li></ol>
+  <ol class="bab-list reveal d3"><li><a href="#alur">Alur Mantri baru</a></li><li><a href="#aplikasi">Aplikasi</a></li><li><a href="#pilot">Hasil pilot</a></li><li><a href="#demo">Dashboard EWS</a></li><li><a href="#dampak">Impact assessment</a></li><li><a href="#perbaikan">Rekomendasi</a></li><li><a href="#hulu">Tanggapan panelis</a></li><li><a href="#penutup">Penutup</a></li></ol>
  </div>
 </section>
 
@@ -1293,6 +1320,10 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
  </div>
 </section>
 
+
+
+
+
 <!-- ============ 19. IMPACT ============ -->
 <section class="scene" id="dampak" data-chap="Impact assessment">
  <div class="wrap">
@@ -1325,7 +1356,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
    <tr><td>Kapabilitas</td><td style="font-weight:400">Pemantauan reaktif; dashboard BRISPOT belum optimal</td><td style="font-weight:400">Mantri jadi data-driven advisor</td><td style="font-weight:400">Pemakaian EWS, indeks literasi UMKM</td></tr>
    <tr><td>Sosial</td><td style="font-weight:400">UMKM bangkrut mendadak tanpa sinyal dini</td><td style="font-weight:400">Deteksi dini mencegah kegagalan usaha</td><td style="font-weight:400">Default prevented, retensi debitur</td></tr>
   </table>
-  <p class="src">Perhitungan tim, belum diukur di lapangan. Target adalah usulan tim. Sumber: D8 & lampiran Perhitungan Waktu Pemantauan Mantri, deck ALP Kel. 20.</p>
+  <p class="src">Estimasi berbasis asumsi tim, belum diukur di lapangan (rencana pengukuran: lihat Keterbatasan Pilot). Target adalah usulan tim. Sumber: D8 & lampiran Perhitungan Waktu Pemantauan Mantri, deck ALP Kel. 20.</p>
  </div>
 </section>
 
@@ -1338,14 +1369,84 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(se
    <div class="card reveal d1"><div class="num">1</div><h3>Performa & stabilitas</h3><p class="k">Loading lambat; bug tambah produk, gagal bayar, kas reset</p><ul><li>Optimasi back-end</li><li>Perbaikan modul tambah produk</li><li>Mode offline + auto-sync</li></ul></div>
    <div class="card reveal d2"><div class="num">2</div><h3>Kebiasaan mencatat</h3><p class="k">Lupa mencatat saat ramai</p><ul><li>Quick Sales Mode (&lt;10 detik)</li><li>Pengingat pukul 20.00</li><li>Streak & badge harian</li></ul></div>
    <div class="card reveal d3"><div class="num">3</div><h3>Literasi bawaan</h3><p class="k">Kas warung, pribadi & BRILink bercampur</p><ul><li>Pemisah kas: modal, laba, BRILink</li><li>Laba bersih (omzet − harga modal)</li><li>Jalur cepat top-up KUR</li></ul></div>
-   <div class="card reveal d4"><div class="num">4</div><h3>Integrasi ke BRISPOT</h3><p class="k">Data belum sampai ke Mantri</p><ul><li>Dashboard EWS di BRISPOT</li><li>Data Stroberi Kasir masuk lewat API</li></ul></div>
+   <div class="card reveal d4"><div class="num">4</div><h3>Integrasi ke BRISPOT</h3><p class="k">Data belum sampai ke Mantri</p><ul><li>Dashboard EWS di BRISPOT</li><li>Data Stroberi Kasir masuk lewat API</li><li>Validasi data lewat QRIS dan mutasi rekening</li></ul></div>
   </div>
   <div class="road">
-   <div class="card reveal d2"><div class="ph">Fase 1 · Bulan 1–3</div><h3>Patch & pilot diperluas</h3><p>UX patch; pilot 5–10 unit BRI (~50 Mantri, ~500 nasabah kredit)</p></div>
-   <div class="card reveal d3"><div class="ph">Fase 2 · Bulan 4–12</div><h3>Integrasi & SOP baru</h3><p>EWS di BRISPOT; kunjungan acak menjadi kunjungan tertarget</p></div>
+   <div class="card reveal d2"><div class="ph">Fase 1 · Bulan 1–3</div><h3>Patch & pilot diperluas</h3><p>UX patch; pilot 5–10 unit BRI (~50 Mantri, ~500 nasabah kredit); ukur beban kerja Mantri</p></div>
+   <div class="card reveal d3"><div class="ph">Fase 2 · Bulan 4–12</div><h3>Integrasi & SOP baru</h3><p>EWS di BRISPOT; integrasi QRIS/mutasi untuk validasi; kunjungan acak menjadi kunjungan tertarget</p></div>
    <div class="card reveal d4"><div class="ph">Fase 3 · Tahun 2–5</div><h3>Skala nasional</h3><p>Alternative credit scoring dari arus kas; model freemium/premium</p></div>
   </div>
   <p class="src">Sumber: D7 & D8 deck ALP Kel. 20. Rekomendasi tim, belum keputusan BRI.</p>
+ </div>
+</section>
+
+<section class="scene" id="hulu" data-chap="Hulu vs hilir">
+ <div class="wrap">
+  <div class="eyebrow reveal">Tanggapan panelis · analisis hulu vs hilir</div>
+  <h2 class="h-l reveal d1">Hulu atau Hilir? Memetakan Sumber Kredit Bermasalah</h2>
+  <div class="rv-2 reveal d2">
+   <div class="rv-col">
+    <div class="rv-pair">
+     <div class="rv-c" style="border-top-color:#F6B23C"><b class="rv-k" style="color:#F6B23C">Hulu · pemberian kredit</b><p>Taksiran omzet kurang akurat, plafon tidak sesuai kemampuan usaha, scoring dan survei awal terbatas.</p></div>
+     <div class="rv-c" style="border-top-color:#5EA2FF"><b class="rv-k" style="color:#5EA2FF">Hilir · kondisi nasabah</b><p>Omzet usaha menurun setelah dana cair dan tidak terpantau, baru terlihat saat angsuran menunggak.</p></div>
+    </div>
+    <div class="rv-c rv-g"><b class="rv-k">Mengapa hilir dipilih lebih dulu</b><ul><li>Memakai ekosistem yang sudah ada (Stroberi Kasir, BRISPOT), tanpa membangun sistem baru</li><li>Memperketat hulu berisiko menolak UMKM yang tidak punya laporan keuangan, sehingga inklusi keuangan dan dampak sosial turun</li><li>Saling melengkapi: data EWS nanti dipakai memperbaiki penilaian kredit awal</li></ul></div>
+   </div>
+   <div class="rv-c rv-g"><b class="rv-k">Jika kelompok diberi akses data kredit macet</b>
+    <ol class="rv-st"><li><b>Bersihkan data</b>Hapus duplikat, pisahkan restrukturisasi dan hapus buku</li><li><b>Segmentasi</b>Demografi, lokasi, jenis usaha, plafon</li><li><b>Pola tunggakan</b>Kapan macet sejak pencairan (vintage)</li><li><b>Pisahkan faktor</b>Hulu: plafon vs omzet taksiran. Hilir: penurunan omzet setelah cair</li></ol>
+    <p class="rv-o">Hasil: peta prioritas intervensi, di mana EWS dan perbaikan penilaian awal paling berdampak.</p></div>
+  </div>
+  <p class="src">Rencana analisis tim; belum dilakukan karena data kredit macet BRI belum diakses. Sumber: masukan panelis, temuan F1–F3, 5 Whys.</p>
+ </div>
+</section>
+
+<section class="scene" id="validasi" data-chap="Validasi data">
+ <div class="wrap">
+  <div class="eyebrow reveal">Tanggapan panelis · keterpercayaan data</div>
+  <h2 class="h-l reveal d1">Validasi Data lewat Transaksi Digital</h2>
+  <div class="rv-flow reveal d2"><div class="rv-s"><b>Catatan kas UMKM</b><span>Manual, opt-in</span></div><i>→</i><div class="rv-s"><b>Pencocokan</b><span>Mutasi rekening, QRIS, transaksi BRILink</span></div><i>→</i><div class="rv-s"><b>Tingkat keyakinan data</b><span>Tinggi · Sedang · Rendah</span></div><i>→</i><div class="rv-s"><b>Dashboard EWS</b><span>Sinyal + label keyakinan</span></div></div>
+  <div class="rv-3 reveal d3">
+   <div class="rv-c" style="border-top-color:#35C483"><b class="rv-k" style="color:#35C483">Keyakinan tinggi</b><p>Omzet catatan sejalan dengan transaksi digital. Sinyal EWS dipakai penuh.</p></div>
+   <div class="rv-c" style="border-top-color:#F6B23C"><b class="rv-k" style="color:#F6B23C">Keyakinan sedang</b><p>Sebagian sesuai. Sinyal dipakai, disertai konfirmasi WA atau telepon.</p></div>
+   <div class="rv-c" style="border-top-color:#9DB0CB"><b class="rv-k" style="color:#9DB0CB">Keyakinan rendah</b><p>Hanya catatan manual. Menjadi petunjuk, diverifikasi Mantri saat kunjungan.</p></div>
+  </div>
+  <div class="rv-3 reveal d4">
+   <div class="rv-c rv-g"><b class="rv-k">Fase 1</b><p>Cocokkan catatan dengan mutasi rekening pada sampel pilot.</p></div>
+   <div class="rv-c rv-g"><b class="rv-k">Fase 2</b><p>Integrasi QRIS dan mutasi lewat API, atas persetujuan data nasabah.</p></div>
+   <div class="rv-c rv-g"><b class="rv-k">Fase 3</b><p>Alternative credit scoring berbasis arus kas transaksi digital.</p></div>
+  </div>
+  <p class="src">Rencana tindak lanjut, belum diuji. Mengikuti persetujuan data (opt-in) dan ketentuan BRI. Sumber: masukan panelis.</p>
+ </div>
+</section>
+
+<section class="scene" id="perilaku" data-chap="Perubahan perilaku">
+ <div class="wrap">
+  <div class="eyebrow reveal">Tanggapan panelis · perilaku dan beban kerja</div>
+  <h2 class="h-l reveal d1">Mendorong Perubahan Perilaku, Bukan Sekadar Tools</h2>
+  <div class="rv-2e reveal d2">
+   <div class="rv-c" style="border-top-color:#F6B23C"><b class="rv-k" style="color:#F6B23C">UMKM · insentif dan pendampingan</b>
+    <ul><li>Poin konsistensi mencatat yang bisa ditukar hadiah</li><li>Ringkasan laba mingguan otomatis</li><li>Streak dan badge harian</li></ul>
+    <div class="rv-lv"><div><b>Pemula</b>Catat penjualan harian (Quick Sales)</div><div><b>Rutin</b>Pisahkan kas modal, laba, dan pribadi</div><div><b>Mahir</b>Laba bersih dan jalur top-up KUR</div></div>
+    <p class="rv-o">Pendamping: Mantri dan Agen BRILink, mengikuti tingkat kesiapan UMKM.</p></div>
+   <div class="rv-c" style="border-top-color:#5EA2FF"><b class="rv-k" style="color:#5EA2FF">Mantri · beban kerja dan KPI</b>
+    <ul><li>Kunjungan acak menjadi kunjungan tertarget</li><li>Debitur Hijau tersaring otomatis</li><li>Sosialisasi dibantu Quick Guide dan Agen BRILink</li></ul>
+    <div class="rv-lv"><div><b>KPI usulan</b>% debitur opt-in dan rutin mencatat</div><div><b>Tindak lanjut</b>Sinyal Merah ≤7 hari kerja</div><div><b>Hasil</b>Tren NPL portofolio</div></div>
+    <p class="rv-o">Prinsip: KPI baru menggantikan kunjungan rutin acak, bukan menambah beban.</p></div>
+  </div>
+  <p class="src">Usulan tim; perlu dikaji bersama Micro Business Division dan unit terkait. Sumber: masukan panelis, D1.2, Impact Assessment.</p>
+ </div>
+</section>
+
+<section class="scene" id="batas" data-chap="Keterbatasan">
+ <div class="wrap">
+  <div class="eyebrow reveal">Tanggapan panelis · realitas lapangan</div>
+  <h2 class="h-l reveal d1">Keterbatasan Pilot dan Langkah Validasi</h2>
+  <div class="rv-3 reveal d2">
+   <div class="rv-c" style="border-top-color:#FF8E91"><b class="rv-k" style="color:#FF8E91">Skala kecil</b><p>Pilot hanya 2 UMKM, jadi hasilnya indikasi, bukan bukti.</p><p class="rv-o">Langkah: perluas pilot ke 5–10 unit BRI.</p></div>
+   <div class="rv-c" style="border-top-color:#FF8E91"><b class="rv-k" style="color:#FF8E91">Kebiasaan belum stabil</b><p>Konsistensi mencatat baru sebagian, misalnya 6 dari 9 hari terakhir.</p><p class="rv-o">Langkah: ukur retensi 8–12 minggu dengan insentif dan pengingat.</p></div>
+   <div class="rv-c" style="border-top-color:#FF8E91"><b class="rv-k" style="color:#FF8E91">Beban Mantri masih estimasi</b><p>Penghematan waktu dihitung dari asumsi, belum diukur di lapangan.</p><p class="rv-o">Langkah: time-motion sebelum dan sesudah, termasuk beban sosialisasi baru.</p></div>
+  </div>
+  <p class="src">Sumber: hasil micro-pilot, Impact Assessment, masukan panelis.</p>
  </div>
 </section>
 
